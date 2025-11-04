@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Percent & Discount</title>
+  <meta name="theme-color" content="#0ea5e9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Percent & Discount">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="safe">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">% </div>
+        <h1>Percent & Discount</h1>
+      </div>
+      <div class="actions">
+        <select id="themeSelect" title="Theme">
+          <option value="ocean">Ocean</option>
+          <option value="sunset">Sunset</option>
+          <option value="emerald">Emerald</option>
+          <option value="orchid">Orchid</option>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+        </select>
+        <button id="installBtn" class="ghost" title="Install (Android/desktop). On iPhone use Share → Add to Home Screen.">Install</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card glass">
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-tab="pct">Percentage Tools</button>
+          <button class="tab" data-tab="discount-tax">Discount &amp; Tax</button>
+        </nav>
+
+        <!-- Tabs: Percentage Tools / Discount & Tax / Tip -->
+        <div class="panel active" id="panel-pct">
+          <h2>Percentage Tools</h2>
+          <label>Operation
+            <select id="pctOp">
+              <option value="of">1) What is X% of Y?</option>
+              <option value="add">2) Add X% to Y (final total)</option>
+              <option value="sub">3) Subtract X% from Y</option>
+              <option value="whatPct">4) How much % is A of B?</option>
+              <option value="pctChange">5) % change from A to B</option>
+              <option value="multiDiscount">6) Apply multiple discounts to price</option>
+              
+            </select>
+          </label>
+
+          <div id="pctInputs" class="grid"></div>
+          <button class="primary lg" id="btnPctCalc">Calculate</button>
+          <div class="result-row"><output id="outPct" class="result"></output><button id="copyPct" class="ghost copy-btn" title="Copy result">Copy</button></div>
+        </div>
+
+        <!-- Discount + State Tax -->
+        <div class="panel" id="panel-discount-tax">
+          <h2>Discount + State Tax</h2>
+          <div class="grid">
+            <label>Original Price<input type="number" id="taxBase" inputmode="decimal" placeholder="e.g., 1299"></label>
+            <label>Discount (%)<input type="number" id="taxDiscount" inputmode="decimal" placeholder="e.g., 10"></label>
+            <label>State
+              <select id="stateSelect"></select>
+            </label>
+            <label>Tax (%) &nbsp;<small>(editable)</small>
+              <input type="number" id="taxPercent" inputmode="decimal" step="0.001">
+            </label>
+          </div>
+          <div class="grid two">
+            <button class="primary" id="btnFinalWithTax">Final Price</button>
+            <button class="ghost" id="btnSaveStateRate" title="Save this state's tax rate for future">Save rate</button>
+          </div>
+          <div class="grid two">
+            <button class="ghost" id="btnSetDefaultState" title="Use this state by default">Set as default</button>
+            <button class="ghost" id="btnClearDefaultState" title="Forget default state">Clear default</button>
+          </div>
+          <p class="hint" id="defaultStateHint"></p>
+          <div class="result-row"><output id="outFinalWithTax" class="result"></output><button id="copyTax" class="ghost copy-btn" title="Copy result">Copy</button></div>
+          <p class="hint">Edit <b>Tax (%)</b> to your actual local tax (state + city/county) and tap <b>Save rate</b>. Stored on your device.</p>
+        </div>
+
+        <!-- Tip (no split) -->
+        <div class="panel" id="panel-tip">
+          <h2>Tip</h2>
+          <div class="grid two">
+            <label>Bill amount<input type="number" id="tipBill" inputmode="decimal" placeholder="e.g., 86.50"></label>
+            <label>Tip (%)<input type="number" id="tipPct" inputmode="decimal" placeholder="e.g., 18"></label>
+          </div>
+          <label class="row">
+            <input type="checkbox" id="tipRoundWhole"> Round final amount to whole number
+          </label>
+          <button class="primary lg" id="btnTipCalc">Calculate</button>
+          <div class="result-row"><output id="outTip" class="result"></output><button id="copyTip" class="ghost copy-btn" title="Copy result">Copy</button></div>
+        </div>
+
+      </section>
+
+      <section class="info-row">
+        <div class="chip">Offline</div>
+        <div class="chip">No tracking</div>
+        <div class="chip">iPhone-friendly</div>
+      </section>
+
+      <section class="card tips glass">
+        <details>
+          <summary>Install on iPhone</summary>
+          <ol>
+            <li>Open in Safari on your iPhone.</li>
+            <li>Tap the <b>Share</b> icon.</li>
+            <li>Choose <b>Add to Home Screen</b>.</li>
+          </ol>
+        </details>
+      </section>
+    </main>
+
+    <footer class="app-footer">v1.2 • Made with care</footer>
+  </div>
+
+  <script src="state-taxes.js"></script>
+  <script src="app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
